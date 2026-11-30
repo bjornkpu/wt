@@ -1179,7 +1179,7 @@ mod tests {
         assert_eq!(n.model, "haiku");
         assert_eq!(n.timeout, 60);
         assert_eq!(n.system, None);
-        assert!(n.stopwords.is_empty());
+        assert_eq!(n.stopwords, Vec::<String>::new());
     }
 
     // ------------------------------------------------------------- remote_of

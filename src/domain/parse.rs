@@ -799,8 +799,8 @@ branch refs/heads/feat/last
             panic!("expected Meta, a mistyped field must not drop the sidecar");
         };
         assert_eq!(meta.mode.as_deref(), Some("new"));
-        assert!(meta.copied.is_empty());
-        assert!(meta.exec_failed.is_empty());
+        assert_eq!(meta.copied, Vec::<String>::new());
+        assert_eq!(meta.exec_failed, Vec::<String>::new());
         // Present but not a timestamp: age_str (F9) must still show "?", not
         // "" (which means "no created key at all").
         assert_eq!(

@@ -1645,8 +1645,8 @@ mod tests {
         let trees = vec![stale_tree("feat/young")];
         let sidecars = vec![stale_sidecar("feat/young", "pr", "2026-09-27T00:00:00Z")];
         let (due, skipped) = stale_targets(&trees, &sidecars, &stale_cfg(3), NOW.parse().unwrap());
-        assert!(due.is_empty());
-        assert!(skipped.is_empty());
+        assert_eq!(due, Vec::<Due>::new());
+        assert_eq!(skipped, Vec::<Skipped>::new());
     }
 
     #[test]
@@ -1654,7 +1654,7 @@ mod tests {
         let trees = vec![stale_tree("feat/forever")];
         let sidecars = vec![stale_sidecar("feat/forever", "new", "2025-01-01T00:00:00Z")];
         let (due, skipped) = stale_targets(&trees, &sidecars, &stale_cfg(3), NOW.parse().unwrap());
-        assert!(due.is_empty());
+        assert_eq!(due, Vec::<Due>::new());
         assert_eq!(skipped.len(), 1);
         assert_eq!(skipped[0].why, "no ttl_days configured for mode 'new'");
     }
@@ -1680,7 +1680,7 @@ mod tests {
         let trees = vec![stale_tree("feat/nometa"), stale_tree("feat/badcreated")];
         let sidecars = vec![stale_sidecar("feat/badcreated", "pr", "not-a-timestamp")];
         let (due, skipped) = stale_targets(&trees, &sidecars, &stale_cfg(3), NOW.parse().unwrap());
-        assert!(due.is_empty());
+        assert_eq!(due, Vec::<Due>::new());
         assert_eq!(skipped.len(), 2);
         assert_eq!(
             skipped[0].why,
@@ -1739,7 +1739,7 @@ mod tests {
         let history = BTreeMap::new(); // no fact gathered: fails closed
         let (due, skipped) =
             merged_targets(&trees, &merged, &BTreeMap::new(), &history, "origin/main");
-        assert!(due.is_empty());
+        assert_eq!(due, Vec::<Due>::new());
         assert_eq!(skipped.len(), 1);
     }
 
@@ -1782,8 +1782,8 @@ mod tests {
             &BTreeMap::new(),
             "origin/main",
         );
-        assert!(due.is_empty());
-        assert!(skipped.is_empty());
+        assert_eq!(due, Vec::<Due>::new());
+        assert_eq!(skipped, Vec::<Skipped>::new());
     }
 
     #[test]
@@ -1793,8 +1793,8 @@ mod tests {
         let history = BTreeMap::from([("feat/x".to_owned(), BranchHistory::HasCommits)]);
         let (due, skipped) =
             merged_targets(&trees, &BTreeSet::new(), &gone, &history, "origin/main");
-        assert!(due.is_empty());
-        assert!(skipped.is_empty());
+        assert_eq!(due, Vec::<Due>::new());
+        assert_eq!(skipped, Vec::<Skipped>::new());
     }
 
     #[test]
@@ -1808,7 +1808,7 @@ mod tests {
             &BTreeMap::new(),
             "origin/main",
         );
-        assert!(due.is_empty());
+        assert_eq!(due, Vec::<Due>::new());
         assert_eq!(skipped.len(), 1);
         assert_eq!(skipped[0].why, "detached, so it has no branch to merge");
     }

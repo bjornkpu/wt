@@ -158,8 +158,8 @@ mod tests {
 
     #[test]
     fn test_suffix_is_anchored() {
-        assert!(find_targets(&trees(), "loop").is_empty());
-        assert!(find_targets(&trees(), "438").is_empty());
+        assert_eq!(find_targets(&trees(), "loop"), Vec::<&Worktree>::new());
+        assert_eq!(find_targets(&trees(), "438"), Vec::<&Worktree>::new());
     }
 
     // ---------------------------------------------------------------------- select_one

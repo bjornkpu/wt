@@ -343,7 +343,7 @@ mod tests {
 
     #[test]
     fn render_ls_is_empty_with_no_rows() {
-        assert!(render_ls(&[]).is_empty());
+        assert_eq!(render_ls(&[]), Vec::<String>::new());
     }
 
     #[test]

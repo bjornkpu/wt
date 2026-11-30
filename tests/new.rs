@@ -136,7 +136,7 @@ fn test_refuses_to_create_outside_the_root() {
         "{}",
         Env::stderr(&out)
     );
-    assert!(Env::stdout(&out).is_empty());
+    assert_eq!(Env::stdout(&out), "");
     assert!(!env.root.join("escape-attempt").exists());
     assert!(!env.root.parent().unwrap().join("escape-attempt").exists());
 }
@@ -161,7 +161,7 @@ fn test_a_failed_seed_leaves_no_worktree() {
 
     let out = env.wt(&["new", "feat/halfdone"]);
     assert_eq!(out.status.code(), Some(1), "{}", Env::stderr(&out));
-    assert!(Env::stdout(&out).is_empty());
+    assert_eq!(Env::stdout(&out), "");
     let stderr = Env::stderr(&out);
     assert!(stderr.contains("wt: rolling back "), "{stderr}");
     assert!(stderr.contains("could not seed blocker"), "{stderr}");
@@ -433,7 +433,7 @@ fn refuses_over(env: &Env, leftover: &std::path::Path) {
             leftover.display()
         )
     );
-    assert!(Env::stdout(&out).is_empty());
+    assert_eq!(Env::stdout(&out), "");
     assert!(
         !env.branches().iter().any(|b| b == "feat/stray"),
         "branch orphaned"

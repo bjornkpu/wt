@@ -516,7 +516,10 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("wt-complete-outside-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         std::env::set_current_dir(&dir).unwrap();
-        assert!(super::complete_candidates(std::ffi::OsStr::new("")).is_empty());
+        assert_eq!(
+            super::complete_candidates(std::ffi::OsStr::new("")),
+            Vec::<clap_complete::CompletionCandidate>::new()
+        );
     }
 
     #[test]
