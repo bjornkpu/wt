@@ -21,3 +21,7 @@ install-updater = true
 github-attestations = true
 # Embeds the dependency tree, so `cargo audit bin` works on released binaries.
 cargo-auditable = true
+
+# dist 0.33.0 picks macos-14 for Apple Silicon, and GitHub has retired that image.
+[dist.github-custom-runners]
+aarch64-apple-darwin = "macos-15"
