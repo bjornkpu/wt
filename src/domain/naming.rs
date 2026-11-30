@@ -767,7 +767,7 @@ mod tests {
                 .unwrap()
                 .to_string(),
             "naming fell back to the mechanical slug (fix/msal-login-loop): claude is not on PATH. \
-             That name would be pushed and linked. Re-run with --no-llm to accept it, or pass --slug."
+             That name would be pushed and linked. Re-run with --no-llm to accept it, or name it yourself: --type fix --slug <kebab-case>."
         );
         assert!(
             item_name_refusal(&fell_back, false, false).is_none(),

@@ -163,6 +163,8 @@ on timeout, bad output, or a missing `claude` binary. `--no-llm` skips it for on
   exit 2.
 - `-q` works anywhere on the line, not just before the verb.
 - `--type` and `--slug` are validated by the parser instead of accepted as free strings.
+- When `item` refuses a fallback name, it suggests `--type {typ} --slug <kebab-case>`, not
+  `--slug` alone, so the slug is not copied with its type prefix.
 - `rm --stale --merged` together is refused before any fetch, not after.
 - `rm --merged` spares a branch that nothing was ever committed on.
 - Org/project/repo names from the remote URL are percent-decoded before the safety check, so

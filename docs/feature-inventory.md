@@ -92,7 +92,7 @@ A verb is required (`required=True`).
   - If a sidecar already has `id == <id>` and a branch, that branch is reused. It logs `  {id}: reusing {branch} from an earlier run`, and the tracker lookup and the model are both skipped.
   - Otherwise it calls `provider.lookup_item` and logs `  {id}: {title}  [{type}]`.
   - Then `choose_name(title, fallback_type=type_map.get(type, "feat"))`.
-  - If naming fell back, `push` is on (default True) and `--no-llm` was not given, it dies with: `naming fell back to the mechanical slug ({typ}/{slug}): {reason}. That name would be pushed and linked. Re-run with --no-llm to accept it, or pass --slug.`
+  - If naming fell back, `push` is on (default True) and `--no-llm` was not given, it dies with: `naming fell back to the mechanical slug ({typ}/{slug}): {reason}. That name would be pushed and linked. Re-run with --no-llm to accept it, or pass --slug.` (wt says `or name it yourself: --type {typ} --slug <kebab-case>.`, so the slug is not copied with its type prefix)
   - `branch = fill(conf.branch or "{type}/{id}-{slug}", type, id, slug)`.
 - `CreateSpec(mode="item", item_id=id, meta={"title": title})`. `title` is `""` on the reuse path.
 - `create`.

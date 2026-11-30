@@ -115,7 +115,7 @@ pub enum AppError {
     #[error("{failed} of {total} worktrees could not be removed")]
     SweepFailed { failed: usize, total: usize },
     #[error(
-        "naming fell back to the mechanical slug ({typ}/{slug}): {reason}. That name would be pushed and linked. Re-run with --no-llm to accept it, or pass --slug."
+        "naming fell back to the mechanical slug ({typ}/{slug}): {reason}. That name would be pushed and linked. Re-run with --no-llm to accept it, or name it yourself: --type {typ} --slug <kebab-case>."
     )]
     NamingFellBack {
         typ: String,
