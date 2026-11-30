@@ -12,6 +12,20 @@ use wait_timeout::ChildExt;
 use crate::domain::{herdr, provider};
 use crate::error::AppError;
 
+/// A `Command` for `program` that never opens a console window. wt runs
+/// from hooks with no console attached, so on Windows each console child
+/// would otherwise get a fresh window from the default terminal.
+pub fn command(program: impl AsRef<OsStr>) -> Command {
+    let mut cmd = Command::new(program);
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+    cmd
+}
+
 /// How one exec step ended.
 #[derive(Debug)]
 pub enum ExecOutcome {
@@ -109,7 +123,7 @@ fn run_exe(
     cwd: &Path,
     timeout: Duration,
 ) -> Result<CliOutput, AppError> {
-    let mut child = Command::new(exe)
+    let mut child = command(exe)
         .args(rest)
         .current_dir(cwd)
         .envs(CLI_ENV)
@@ -348,7 +362,7 @@ pub fn run_exec(shell: &[String], cmd: &str, cwd: &Path, timeout: Duration) -> E
     let Some((exe, args)) = shell.split_first() else {
         return ExecOutcome::Spawn(std::io::Error::other("the configured shell is empty"));
     };
-    let spawned = Command::new(exe)
+    let spawned = command(exe)
         .args(args)
         .arg(cmd)
         .current_dir(cwd)

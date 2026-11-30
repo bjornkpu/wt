@@ -1,5 +1,5 @@
 use std::path::Path;
-use std::process::{Command, Stdio};
+use std::process::Stdio;
 use std::time::{Duration, Instant};
 
 use wait_timeout::ChildExt;
@@ -32,7 +32,7 @@ pub fn try_run(args: &[&str], cwd: &Path) -> Result<Output, AppError> {
 }
 
 fn try_run_timeout(args: &[&str], cwd: &Path, timeout: Duration) -> Result<Output, AppError> {
-    let mut child = Command::new("git")
+    let mut child = cli::command("git")
         .args(args)
         .current_dir(cwd)
         .stdin(Stdio::null())
