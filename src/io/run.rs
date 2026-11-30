@@ -969,8 +969,7 @@ fn merged_facts(
         &["for-each-ref", parse::GONE_FORMAT, "refs/heads"],
         &facts.main_root,
     )
-    .map(|out| parse::gone_upstreams(&out))
-    .unwrap_or_default();
+    .map_or_default(|out| parse::gone_upstreams(&out));
     let mut history = BTreeMap::new();
     for w in trees {
         if let Some(branch) = &w.branch {

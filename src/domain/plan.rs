@@ -527,18 +527,16 @@ pub fn plan_remove(
     }
     let meta = found.map(|(_, m)| m);
     let mode = meta.and_then(|m| m.mode.clone());
-    let purge = meta
-        .map(|m| {
-            m.copied
-                .iter()
-                .filter(|rel| {
-                    let entry = config::normalize_lexical(&path.join(rel));
-                    config::strip_under(&entry, &path).is_some_and(|r| !r.as_os_str().is_empty())
-                })
-                .cloned()
-                .collect()
-        })
-        .unwrap_or_default();
+    let purge = meta.map_or_default(|m| {
+        m.copied
+            .iter()
+            .filter(|rel| {
+                let entry = config::normalize_lexical(&path.join(rel));
+                config::strip_under(&entry, &path).is_some_and(|r| !r.as_os_str().is_empty())
+            })
+            .cloned()
+            .collect()
+    });
     Ok(Removal {
         teardown: config::resolve_teardown(&facts.cfg, mode.as_deref().unwrap_or("new")),
         sidecar: found.map(|(file, _)| file.clone()),

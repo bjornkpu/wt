@@ -233,12 +233,10 @@ impl Env {
 
     /// Sidecar file names under the shared `.git/wt`.
     pub fn sidecars(&self) -> Vec<String> {
-        std::fs::read_dir(self.repo().join(".git").join("wt"))
-            .map(|dir| {
-                dir.map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
-                    .collect()
-            })
-            .unwrap_or_default()
+        std::fs::read_dir(self.repo().join(".git").join("wt")).map_or_default(|dir| {
+            dir.map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+                .collect()
+        })
     }
 
     pub fn stdout(out: &Output) -> String {

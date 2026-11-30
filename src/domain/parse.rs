@@ -349,14 +349,13 @@ fn bool_field(obj: &serde_json::Map<String, serde_json::Value>, key: &str) -> Op
 fn list_field(obj: &serde_json::Map<String, serde_json::Value>, key: &str) -> Vec<String> {
     obj.get(key)
         .and_then(serde_json::Value::as_array)
-        .map(|items| {
+        .map_or_default(|items| {
             items
                 .iter()
                 .filter_map(serde_json::Value::as_str)
                 .map(str::to_owned)
                 .collect()
         })
-        .unwrap_or_default()
 }
 
 /// `created` specifically must stay distinguishable from "no `created` key

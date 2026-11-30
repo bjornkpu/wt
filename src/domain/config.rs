@@ -489,8 +489,7 @@ fn check_table_skip(
         match allowed.iter().find(|(k, _)| *k == key.as_str()) {
             None => {
                 let hint = suggest(key, allowed.iter().map(|(k, _)| *k))
-                    .map(|s| format!(" (did you mean {s}?)"))
-                    .unwrap_or_default();
+                    .map_or_default(|s| format!(" (did you mean {s}?)"));
                 problems.push(format!("{where_}: unknown key '{key}'{hint}"));
             }
             Some((_, kind)) if !kind.matches(value) => {

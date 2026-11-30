@@ -114,14 +114,13 @@ pub fn stopwords_of(cfg: &toml::Table) -> Vec<String> {
     cfg.get("naming")
         .and_then(|n| n.get("stopwords"))
         .and_then(toml::Value::as_array)
-        .map(|words| {
+        .map_or_default(|words| {
             words
                 .iter()
                 .filter_map(toml::Value::as_str)
                 .map(str::to_owned)
                 .collect()
         })
-        .unwrap_or_default()
 }
 
 /// The default `[naming] system` prompt, built from `TYPES` so the two
